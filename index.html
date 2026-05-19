@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GCB | الجسر الثقافي العالمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #05070a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .cinematic-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(ellipse at 30% 40%, #0a0a1a, #020205);
+    }
+
+    .cinematic-bg::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1), transparent 60%);
+      animation: slowDrift 25s ease-in-out infinite;
+    }
+
+    @keyframes slowDrift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-3%, -3%); }
+    }
+
+    .gold-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #d4af37, transparent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatParticle 12s ease-in-out infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { opacity: 0; transform: translateY(100vh) translateX(0) scale(0); }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(-20vh) translateX(80px) scale(1.2); }
+    }
+
+    .flags-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      z-index: 1100;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 1.6rem;
+    }
+    .flags-bar span {
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      opacity: 0.7;
+    }
+    .flags-bar span:hover {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      padding: 1rem 5%;
+      background: rgba(5, 7, 10, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s;
+    }
+
+    .navbar.scrolled {
+      padding: 0.6rem 5%;
+      background: rgba(5, 7, 10, 0.98);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      background-color: #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #05070a;
+    }
+
+    .logo-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .logo-text small {
+      font-size: 0.65rem;
+      color: #d4af37;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e8e9ed;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #d4af37;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #d4af37;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 5%;
+      position: relative;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      animation: glowPulse 3s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.2); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff, #d4af37, #f5e6a3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      right: 0;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, transparent);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: rgba(20, 22, 32, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .numbered-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .numbered-list li {
+      background: rgba(255, 255, 255, 0.03);
+      margin: 0.8rem 0;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      border-right: 4px solid #d4af37;
+      transition: all 0.3s;
+    }
+
+    .numbered-list li:hover {
+      background: rgba(212, 175, 55, 0.08);
+      transform: translateX(-5px);
+    }
+
+    .founder-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(0, 0, 0, 0.4));
+      border-radius: 40px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .founder-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto 1.5rem;
+      border: 3px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #2a2a3a;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .founder-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Lightbox لفتح الصورة بحجم كبير */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    
+    .lightbox.active {
+      display: flex;
+    }
+    
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      border: 3px solid #d4af37;
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+      object-fit: contain;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      font-size: 2.5rem;
+      color: #d4af37;
+      cursor: pointer;
+      background: rgba(0,0,0,0.5);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      z-index: 2001;
+    }
+    
+    .lightbox-close:hover {
+      background: rgba(212, 175, 55, 0.3);
+      transform: scale(1.1);
+    }
+
+    /* Contact Section Styles */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: rgba(20, 22, 32, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 28px;
+      padding: 2rem;
+      width: 280px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-icon {
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #d4af37;
+    }
+
+    .contact-card a {
+      color: #ffffff;
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.3s;
+    }
+
+    .contact-card a:hover {
+      color: #d4af37;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .contact-message {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 28px;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, #f5e6a3);
+      z-index: 1001;
+      transition: width 0.1s;
+    }
+
+    footer {
+      background: #020205;
+      padding: 2.5rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .founder-quote, .thanks-section {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(212, 175, 55, 0.05);
+      border-radius: 28px;
+      border-right: 4px solid #d4af37;
+      text-align: right;
+    }
+
+    .founder-quote p, .thanks-section p {
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .founder-quote h4, .thanks-section h4 {
+      color: #d4af37;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 0.8rem; top: 70px; }
+      .nav-links { gap: 1rem; justify-content: center; }
+      .hero-content h1 { font-size: 2rem; }
+      .section-title { font-size: 1.8rem; }
+      .section { padding: 4rem 5%; }
+      .flags-bar { justify-content: center; }
+      .lightbox-close { top: 15px; left: 15px; font-size: 1.8rem; width: 40px; height: 40px; }
+      .contact-card { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cinematic-bg"></div>
+  <div class="gold-particles" id="particles"></div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Lightbox لعرض الصورة -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+    <img class="lightbox-img" id="lightboxImg" alt="المؤسس فؤاد أحمد عايش">
+  </div>
+
+  <div class="flags-bar">
+    <span data-lang="ar" title="العربية">🇸🇦</span>
+    <span data-lang="en" title="English">🇬🇧</span>
+    <span data-lang="fr" title="Français">🇫🇷</span>
+    <span data-lang="ru" title="Русский">🇷🇺</span>
+    <span data-lang="es" title="Español">🇪🇸</span>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo-area" onclick="scrollToSection('home')">
+      <div class="logo-img" id="logoImg"><i class="fas fa-bridge"></i></div>
+      <div class="logo-text">GCB<small data-key="logo_sub">الجسر الثقافي العالمي</small></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-section="home" class="active" data-key="nav_home">الرئيسية</a></li>
+      <li><a href="#" data-section="about" data-key="nav_about">من نحن</a></li>
+      <li><a href="#" data-section="vision" data-key="nav_vision">الرؤية</a></li>
+      <li><a href="#" data-section="goals" data-key="nav_goals">الأهداف</a></li>
+      <li><a href="#" data-section="fields" data-key="nav_fields">مجالات العمل</a></li>
+      <li><a href="#" data-section="target" data-key="nav_target">الفئات</a></li>
+      <li><a href="#" data-section="values" data-key="nav_values">القيم</a></li>
+      <li><a href="#" data-section="contact" data-key="nav_contact">تواصل معنا</a></li>
+      <li><a href="#" data-section="founder" data-key="nav_founder">المؤسس</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="section hero-section">
+    <div class="hero-content">
+      <div class="hero-badge" data-key="hero_badge"><i class="fas fa-globe-asia"></i> مبادرة ثقافية دولية مستقلة</div>
+      <h1 data-key="hero_title1">الجسر الثقافي العالمي<br><span style="font-size: 2rem;">Global Cultural Bridge</span></h1>
+      <p class="hero-subtitle" data-key="hero_subtitle">مبادرة ثقافية دولية مستقلة، تهدف إلى تعزيز الحوار بين الحضارات والثقافات، وتشجيع التبادل الثقافي والفكري بين الشعوب.<br>نسعى إلى بناء جسور إنسانية قائمة على المعرفة، والتفاهم، والاحترام المتبادل.</p>
+    </div>
+    <div class="scroll-down" onclick="scrollToNextSection()">
+      <div style="width: 28px; height: 45px; border: 2px solid #d4af37; border-radius: 20px; position: relative; margin: 0 auto;">
+        <div style="width: 4px; height: 10px; background: #d4af37; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); border-radius: 2px; animation: wheelMove 1.5s infinite;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="about_title">من نحن</h2>
+      <div class="card" style="max-width: 1100px; margin: 0 auto; padding: 2.5rem;">
+        <h3 style="color: #d4af37; margin-bottom: 1.5rem;" data-key="about_charter">الميثاق الداخلي لمبادرة GCB</h3>
+        <p style="line-height: 1.9; margin-bottom: 1rem;" data-key="about_p1">الجسر الثقافي العالمي (Global Cultural Bridge – GCB) هي مبادرة ثقافية دولية مستقلة، تهدف إلى تعزيز الحوار بين الحضارات والثقافات، وتشجيع التبادل الثقافي والفكري بين الشعوب.</p>
+        <p style="line-height: 1.9; margin-bottom: 1rem;" data-key="about_p2">تسعى المبادرة إلى بناء جسور إنسانية قائمة على المعرفة، والتفاهم، والاحترام المتبادل، من خلال دعم وإنتاج مشاريع ثقافية وفكرية تسهم في تعزيز التواصل بين المجتمعات المختلفة.</p>
+        <p style="line-height: 1.9;" data-key="about_p3">نعمل على نشر المقالات الثقافية والدراسات الفكرية وأعمال الترجمة، وتشجيع الباحثين والمثقفين من مختلف أنحاء العالم على الانخراط في حوار حضاري بنّاء وتبادل الخبرات الثقافية.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="vision_title">الرؤية والرسالة</h2>
+      <div class="cards-grid">
+        <div class="card"><div class="card-icon"><i class="fas fa-eye"></i></div><h3 data-key="vision_vision_title">الرؤية</h3><p data-key="vision_vision_text">أن تصبح مبادرة الجسر الثقافي العالمي منصة ثقافية دولية رائدة، تسهم بفعالية في تعزيز الحوار بين الحضارات وبناء جسور مستدامة للتواصل الثقافي بين الشعوب.</p></div>
+        <div class="card"><div class="card-icon"><i class="fas fa-bullhorn"></i></div><h3 data-key="vision_mission_title">الرسالة</h3><p data-key="vision_mission_text">دعم الحوار الثقافي العالمي من خلال نشر المعرفة وتعزيز التبادل الفكري بين الباحثين والمثقفين، والمساهمة في بناء فضاء ثقافي يقوم على احترام التنوع الحضاري ويعزز قيم التعاون والتفاهم بين الشعوب.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="goals_title">الأهداف الاستراتيجية</h2>
+      <ul class="numbered-list" id="goalsList"></ul>
+    </div>
+  </section>
+
+  <section id="fields" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="fields_title">مجالات العمل</h2>
+      <div class="cards-grid" id="fieldsGrid"></div>
+    </div>
+  </section>
+
+  <section id="target" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="target_title">الفئات المستهدفة</h2>
+      <div class="cards-grid" id="targetGrid"></div>
+    </div>
+  </section>
+
+  <section id="values" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="values_title">قيمنا الأساسية</h2>
+      <div class="cards-grid" id="valuesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section (formerly Sponsors) -->
+  <section id="contact" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="contact_title">تواصل معنا</h2>
+      <div class="contact-message" data-key="contact_message">
+        <p>يسرّ مبادرة الجسر الثقافي العالمي أن تستقبل استفساراتكم ومقترحاتكم، ونرحب بجميع الآراء والأفكار التي تسهم في تعزيز الحوار الثقافي والحضاري.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <h3 data-key="contact_email_title">البريد الإلكتروني</h3>
+          <a href="mailto:info.globalculturalbridge@gmail.com">info.globalculturalbridge@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-globe"></i></div>
+          <h3 data-key="contact_website_title">موقعنا في وكالة الحوار المتمدن</h3>
+          <a href="https://www.ahewar.org/m.asp?i=15173" target="_blank">www.ahewar.org/m.asp?i=15173</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <h3 data-key="contact_instagram_title">الإنستغرام</h3>
+          <a href="https://www.instagram.com/global_cultural_bridge?igsh=MTMwamsybG5taWNmNw==" target="_blank">@global_cultural_bridge</a>
+        </div>
+      </div>
+      <div class="contact-message" data-key="contact_footer">
+        <p>نسعد بتواصلكم ومشاركتكم في بناء جسور المعرفة والثقافة بين الشعوب.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="founder" class="section">
+    <div style="width: 100%;">
+      <h2 class="section-title" data-key="founder_title">المؤسس</h2>
+      <div class="founder-card">
+        <div class="founder-img" id="founderImg" onclick="openLightbox()"><i class="fas fa-user-tie" style="font-size: 3rem; color: #d4af37;"></i></div>
+        <h2 style="color: #d4af37; font-size: 1.8rem;" data-key="founder_name">فؤاد أحمد عايش</h2>
+        <p style="margin: 0.5rem 0 1rem;" data-key="founder_title_txt">كاتب وباحث في الشؤون الثقافية والقانونية الدولية، من المملكة الأردنية الهاشمية</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;" id="founderBadges"></div>
+        
+        <div class="founder-quote" data-key="founder_message"></div>
+        <div class="thanks-section" data-key="thanks_message"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p data-key="footer_copyright">© 2025 الجسر الثقافي العالمي - Global Cultural Bridge (GCB)</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;" data-key="footer_tagline">بناء جسور إنسانية قائمة على المعرفة والتفاهم والاحترام المتبادل</p>
+  </footer>
+
+  <script>
+    // دالة فتح الـ Lightbox
+    function openLightbox() {
+      const founderImgDiv = document.getElementById('founderImg');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      
+      let imgUrl = '';
+      if (founderImgDiv.style.backgroundImage) {
+        const match = founderImgDiv.style.backgroundImage.match(/url\(["']?([^"']*)["']?\)/);
+        if (match && match[1]) {
+          imgUrl = match[1];
+        }
+      }
+      
+      if (imgUrl && imgUrl !== '') {
+        lightboxImg.src = imgUrl;
+      } else {
+        lightboxImg.src = '';
+        lightboxImg.alt = 'صورة المؤسس غير متوفرة حالياً';
+      }
+      
+      lightbox.classList.add('active');
+    }
+    
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = '';
+    }
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    const goalsDataAr = [
+      "تعزيز الحوار الثقافي البنّاء بين الحضارات والثقافات المختلفة",
+      "نشر الثقافة والمعرفة الفكرية، وإتاحة المحتوى الثقافي لمختلف المجتمعات",
+      "تشجيع التبادل الثقافي والفكري بين الباحثين والمثقفين من مختلف دول العالم",
+      "دعم الدراسات والبحوث والمقالات التي تسهم في ترسيخ الحوار الحضاري",
+      "بناء شبكة دولية من الباحثين والمثقفين والمهتمين بالحوار الثقافي",
+      "إقامة شراكات مع المؤسسات الثقافية والجامعات والمنظمات الدولية",
+      "المساهمة في نشر قيم السلام والتفاهم والتعايش المشترك بين الشعوب",
+      "دعم حركة الترجمة ونقل المعرفة بين اللغات والثقافات المختلفة",
+      "تنظيم فعاليات ثقافية وعلمية لتعزيز التواصل الفكري",
+      "تمكين الشباب والمبادرات الناشئة في العمل الثقافي والحوار الحضاري"
+    ];
+
+    const fieldsData = [
+      { icon: "fas fa-handshake", key: "f1" },
+      { icon: "fas fa-book", key: "f2" },
+      { icon: "fas fa-exchange-alt", key: "f3" },
+      { icon: "fas fa-newspaper", key: "f4" },
+      { icon: "fas fa-language", key: "f5" },
+      { icon: "fas fa-graduation-cap", key: "f6" },
+      { icon: "fas fa-calendar-alt", key: "f7" },
+      { icon: "fas fa-globe", key: "f8" },
+      { icon: "fas fa-users", key: "f9" },
+      { icon: "fas fa-palette", key: "f10" },
+      { icon: "fas fa-laptop-code", key: "f11" },
+      { icon: "fas fa-handshake", key: "f12" },
+      { icon: "fas fa-dove", key: "f13" },
+      { icon: "fas fa-lightbulb", key: "f14" }
+    ];
+
+    const targetData = [
+      { icon: "fas fa-user-graduate", key: "t1" },
+      { icon: "fas fa-lightbulb", key: "t2" },
+      { icon: "fas fa-feather-alt", key: "t3" },
+      { icon: "fas fa-users", key: "t4" },
+      { icon: "fas fa-user-graduate", key: "t5" },
+      { icon: "fas fa-university", key: "t6" },
+      { icon: "fas fa-flask", key: "t7" },
+      { icon: "fas fa-building", key: "t8" },
+      { icon: "fas fa-globe", key: "t9" },
+      { icon: "fas fa-language", key: "t10" },
+      { icon: "fas fa-video", key: "t11" },
+      { icon: "fas fa-chart-line", key: "t12" }
+    ];
+
+    const valuesData = [
+      { icon: "fas fa-comments", key: "v1" },
+      { icon: "fas fa-globe-asia", key: "v2" },
+      { icon: "fas fa-handshake", key: "v3" },
+      { icon: "fas fa-book-open", key: "v4" },
+      { icon: "fas fa-heart", key: "v5" },
+      { icon: "fas fa-seedling", key: "v6" },
+      { icon: "fas fa-rocket", key: "v7" },
+      { icon: "fas fa-shield-alt", key: "v8" }
+    ];
+
+    const founderBadgesAr = [
+      '<i class="fas fa-globe"></i> الحوار الحضاري',
+      '<i class="fas fa-landmark"></i> الدبلوماسية الثقافية',
+      '<i class="fas fa-tv"></i> الإعلام',
+      '<i class="fas fa-gavel"></i> الفكر القانوني',
+      '<i class="fas fa-language"></i> اللغة',
+      '<i class="fas fa-handshake"></i> التعاون الإنساني'
+    ];
+
+    const translations = {
+      ar: {
+        logo_sub: "الجسر الثقافي العالمي",
+        nav_home: "الرئيسية", nav_about: "من نحن", nav_vision: "الرؤية", nav_goals: "الأهداف", nav_fields: "مجالات العمل",
+        nav_target: "الفئات", nav_values: "القيم", nav_contact: "تواصل معنا", nav_founder: "المؤسس",
+        hero_badge: "مبادرة ثقافية دولية مستقلة",
+        hero_title1: "الجسر الثقافي العالمي<br><span style='font-size: 2rem;'>GCB</span>",
+        hero_subtitle: "مبادرة ثقافية دولية مستقلة، تهدف إلى تعزيز الحوار بين الحضارات والثقافات، وتشجيع التبادل الثقافي والفكري بين الشعوب.<br>نسعى إلى بناء جسور إنسانية قائمة على المعرفة، والتفاهم، والاحترام المتبادل.",
+        about_title: "من نحن", about_charter: "الميثاق الداخلي لمبادرة",
+        about_p1: "الجسر الثقافي العالمي هي مبادرة ثقافية دولية مستقلة، تهدف إلى تعزيز الحوار بين الحضارات والثقافات، وتشجيع التبادل الثقافي والفكري بين الشعوب.",
+        about_p2: "تسعى المبادرة إلى بناء جسور إنسانية قائمة على المعرفة، والتفاهم، والاحترام المتبادل، من خلال دعم وإنتاج مشاريع ثقافية وفكرية تسهم في تعزيز التواصل بين المجتمعات المختلفة.",
+        about_p3: "كما تعمل المبادرة على نشر المقالات الثقافية والدراسات الفكرية وأعمال الترجمة، وتشجيع الباحثين والمثقفين من مختلف أنحاء العالم على الانخراط في حوار حضاري بنّاء وتبادل الخبرات الثقافية.",
+        vision_title: "الرؤية والرسالة",
+        vision_vision_title: "الرؤية",
+        vision_vision_text: "أن تصبح مبادرة الجسر الثقافي العالمي منصة ثقافية دولية رائدة، تسهم بفعالية في تعزيز الحوار بين الحضارات وبناء جسور مستدامة للتواصل الثقافي بين الشعوب.",
+        vision_mission_title: "الرسالة",
+        vision_mission_text: "دعم الحوار الثقافي العالمي من خلال نشر المعرفة وتعزيز التبادل الفكري بين الباحثين والمثقفين، والمساهمة في بناء فضاء ثقافي يقوم على احترام التنوع الحضاري ويعزز قيم التعاون والتفاهم بين الشعوب",
+        goals_title: "الأهداف الاستراتيجية",
+        goals_list: goalsDataAr,
+        fields_title: "مجالات العمل",
+        f1: { title: "الحوار بين الحضارات والثقافات", desc: "تعزيز التفاهم المتبادل وتشجيع النقاشات الفكرية البناءة بين مختلف الثقافات." },
+        f2: { title: "الدراسات الثقافية والفكرية", desc: "إنتاج ودعم البحوث والدراسات التي تتناول القضايا الثقافية والحضارية بلغات متعددة." },
+        f3: { title: "التبادل الثقافي الدولي", desc: "تعزيز التفاعل الثقافي بين الأفراد والمؤسسات عبر برامج ومبادرات دولية." },
+        f4: { title: "النشر الثقافي والمعرفي", desc: "نشر المقالات والأبحاث والمواد الفكرية عبر المنصات المختلفة." },
+        f5: { title: "الترجمة ونقل المعرفة", desc: "دعم ترجمة الأعمال الفكرية والثقافية بين اللغات لتعزيز الفهم المتبادل." },
+        f6: { title: "التعليم الثقافي غير الرسمي", desc: "تنظيم برامج تعليمية وورش عمل لتعزيز الوعي الثقافي." },
+        f7: { title: "تنظيم الفعاليات الثقافية", desc: "إقامة مؤتمرات وندوات وملتقيات فكرية على المستوى المحلي والدولي." },
+        f8: { title: "الدبلوماسية الثقافية", desc: "تعزيز دور الثقافة كوسيلة للتقارب بين الشعوب وبناء علاقات دولية إيجابية." },
+        f9: { title: "تمكين الشباب في العمل الثقافي", desc: "دعم المبادرات الشبابية وتطوير مهاراتهم في مجالات الثقافة والحوار." },
+        f10: { title: "التنوع الثقافي وحماية الهوية", desc: "تعزيز احترام التنوع الثقافي والحفاظ على الهويات الثقافية المختلفة." },
+        f11: { title: "الإعلام الثقافي الرقمي", desc: "استخدام الوسائط الرقمية لنشر الثقافة وتعزيز الحوار العالمي." },
+        f12: { title: "بناء الشراكات الدولية", desc: "التعاون مع الجامعات والمراكز البحثية والمنظمات الثقافية حول العالم." },
+        f13: { title: "السلام والتعايش المشترك", desc: "تعزيز ثقافة السلام من خلال العمل الثقافي." },
+        f14: { title: "الابتكار الثقافي", desc: "تشجيع استخدام التكنولوجيا والإبداع في تطوير المشاريع الثقافية." },
+        target_title: "الفئات المستهدفة",
+        t1: { title: "الباحثين والأكاديميين", desc: "في مجالات الدراسات الثقافية والفكرية" },
+        t2: { title: "المثقفين والمفكرين", desc: "من مختلف التوجهات الفكرية والحضارية" },
+        t3: { title: "الكتّاب والأدباء", desc: "المهتمين بقضايا الثقافة والتنوع الحضاري" },
+        t4: { title: "الشباب المهتمين بالثقافة", desc: "خاصة أصحاب المبادرات الثقافية" },
+        t5: { title: "الطلاب في الجامعات", desc: "في مختلف التخصصات" },
+        t6: { title: "الجامعات والمؤسسات الأكاديمية", desc: "الراغبة في التعاون الثقافي والعلمي" },
+        t7: { title: "المراكز البحثية والفكرية", desc: "المهتمة بالحوار الحضاري" },
+        t8: { title: "المؤسسات الثقافية", desc: "المحلية والدولية" },
+        t9: { title: "المنظمات الدولية", desc: "المعنية بالحوار الثقافي والتنوع الحضاري" },
+        t10: { title: "المترجمين", desc: "المهتمين بنقل المعرفة بين اللغات والثقافات" },
+        t11: { title: "الإعلاميين وصناع المحتوى", desc: "في المنصات الرقمية" },
+        t12: { title: "صناع السياسات الثقافية", desc: "المهتمين بالدبلوماسية الثقافية" },
+        values_title: "قيمنا الأساسية",
+        v1: { title: "الحوار الثقافي البناء", desc: "كأداة لتقريب وجهات النظر بين الشعوب" },
+        v2: { title: "احترام التنوع الحضاري", desc: "عدم التمييز بين الثقافات" },
+        v3: { title: "التعاون والشراكة", desc: "بين الشعوب والمؤسسات لتحقيق أهداف مشتركة" },
+        v4: { title: "نشر المعرفة", desc: "بطريقة شفافة ومتاحة للجميع" },
+        v5: { title: "تعزيز التفاهم الإنساني", desc: "كأساس للسلام والتعايش المشترك" },
+        v6: { title: "الاستدامة الثقافية", desc: "الحفاظ على التراث والهوية الثقافية" },
+        v7: { title: "الابتكار والإبداع", desc: "في تقديم المشاريع الثقافية والفكرية" },
+        v8: { title: "المصداقية والشفافية", desc: "في العمل المؤسسي والإداري" },
+        contact_title: "تواصل معنا",
+        contact_message: "<p>يسرّ مبادرة الجسر الثقافي العالمي أن تستقبل استفساراتكم ومقترحاتكم، ونرحب بجميع الآراء والأفكار التي تسهم في تعزيز الحوار الثقافي والحضاري.</p>",
+        contact_email_title: "البريد الإلكتروني",
+        contact_website_title: "موقعنا في وكالة الحوار المتمدن",
+        contact_instagram_title: "الإنستغرام",
+        contact_footer: "<p>نسعد بتواصلكم ومشاركتكم في بناء جسور المعرفة والثقافة بين الشعوب.</p>",
+        founder_title: "المؤسس",
+        founder_name: "فؤاد أحمد عايش",
+        founder_title_txt: "كاتب وباحث في الشؤون الثقافية والقانونية الدولية، من المملكة الأردنية الهاشمية",
+        founder_badges: founderBadgesAr,
+        founder_message: `
+          <h4>📖 كلمة المؤسس</h4>
+          <p>نؤمن بأن الثقافة ليست مجرد موروث، بل هي قوة حية قادرة على بناء الجسور بين الشعوب وتعزيز التفاهم الإنساني في عالم متغير.</p>
+          <p>ومن هذا المنطلق، جاءت مبادرة «الجسر الثقافي العالمي» لتكون مساحة مفتوحة للحوار المعرفي، ومنصة لتبادل الأفكار وتعزيز التواصل بين مختلف الثقافات، انطلاقًا من قناعة راسخة بأن الحوار هو الطريق نحو مستقبل أكثر تعاونًا واستقرارًا.</p>
+          <p>نسعى من خلال هذه المبادرة إلى الإسهام في تعزيز الحضور الثقافي العربي على الساحة الدولية، وبناء روابط إنسانية قائمة على الاحترام المتبادل والتنوع الثقافي.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">فؤاد أحمد عايش</p>
+        `,
+        thanks_message: `
+          <h4>🙏 شكر وتقدير</h4>
+          <p>نتقدم بجزيل الشكر والتقدير لكل الجهات والمؤسسات والأفراد الذين ساهموا في دعم مبادرة «الجسر الثقافي العالمي»، وأسهموا في إنجاح أنشطتها وتعزيز رسالتها الثقافية.</p>
+          <p>إن هذا العمل ما كان ليتحقق لولا روح التعاون والإيمان المشترك بأهمية الحوار الحضاري والتبادل الثقافي بين الشعوب.</p>
+          <p>ونعبّر عن اعتزازنا بالشراكات والتعاونات التي ساهمت في بناء هذه المبادرة، ونتطلع إلى مزيد من العمل المشترك الذي يعزز قيم التفاهم والانفتاح الثقافي.</p>
+          <p>كما نثمن دعم جميع المشاركين والمتابعين الذين كانوا جزءًا من هذا المسار الثقافي.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">مع خالص الشكر والتقدير.</p>
+        `,
+        footer_copyright: "© 2025 الجسر الثقافي العالمي - Global Cultural Bridge (GCB)",
+        footer_tagline: "بناء جسور إنسانية قائمة على المعرفة والتفاهم والاحترام المتبادل"
+      },
+      en: {
+        logo_sub: "Global Cultural Bridge",
+        nav_home: "Home", nav_about: "About", nav_vision: "Vision", nav_goals: "Goals", nav_fields: "Fields",
+        nav_target: "Target", nav_values: "Values", nav_contact: "Contact Us", nav_founder: "Founder",
+        hero_badge: "Independent International Cultural Initiative",
+        hero_title1: "Global Cultural Bridge<br><span style='font-size: 2rem;'>Global Cultural Bridge</span>",
+        hero_subtitle: "An independent international cultural initiative aimed at enhancing dialogue between civilizations and cultures, and encouraging cultural and intellectual exchange among peoples.<br>We strive to build human bridges based on knowledge, understanding, and mutual respect.",
+        about_title: "About Us", about_charter: "Internal Charter of GCB Initiative",
+        about_p1: "Global Cultural Bridge (GCB) is an independent international cultural initiative that aims to enhance dialogue between civilizations and cultures, and encourage cultural and intellectual exchange among peoples.",
+        about_p2: "The initiative seeks to build human bridges based on knowledge, understanding, and mutual respect, by supporting and producing cultural and intellectual projects that contribute to strengthening communication between different societies.",
+        about_p3: "We work to publish cultural articles, intellectual studies, and translation works, encouraging researchers and intellectuals from around the world to engage in constructive civilizational dialogue and exchange cultural experiences.",
+        vision_title: "Vision & Mission",
+        vision_vision_title: "Vision",
+        vision_vision_text: "To become a leading international cultural platform, effectively contributing to enhancing dialogue between civilizations and building sustainable bridges for cultural communication among peoples.",
+        vision_mission_title: "Mission",
+        vision_mission_text: "Supporting global cultural dialogue through knowledge dissemination and enhancing intellectual exchange between researchers and intellectuals, contributing to building a cultural space based on respect for civilizational diversity.",
+        goals_title: "Strategic Goals",
+        goals_list: [
+          "Enhance constructive cultural dialogue between different civilizations and cultures",
+          "Disseminate culture and intellectual knowledge, making cultural content accessible to various societies",
+          "Encourage cultural and intellectual exchange between researchers and intellectuals worldwide",
+          "Support studies, research, and articles that contribute to consolidating civilizational dialogue",
+          "Build an international network of researchers, intellectuals, and those interested in cultural dialogue",
+          "Establish partnerships with cultural institutions, universities, and international organizations",
+          "Contribute to spreading values of peace, understanding, and coexistence among peoples",
+          "Support the translation movement and knowledge transfer between different languages and cultures",
+          "Organize cultural and scientific events to enhance intellectual communication",
+          "Empower youth and emerging initiatives in cultural work and civilizational dialogue"
+        ],
+        fields_title: "Fields of Work",
+        f1: { title: "Dialogue between Civilizations and Cultures", desc: "Enhancing mutual understanding and encouraging constructive intellectual discussions among different cultures." },
+        f2: { title: "Cultural and Intellectual Studies", desc: "Producing and supporting research and studies addressing cultural and civilizational issues in multiple languages." },
+        f3: { title: "International Cultural Exchange", desc: "Strengthening cultural interaction between individuals and institutions through international programs and initiatives." },
+        f4: { title: "Cultural and Knowledge Publishing", desc: "Publishing articles, research, and intellectual materials across various platforms." },
+        f5: { title: "Translation and Knowledge Transfer", desc: "Supporting the translation of intellectual and cultural works between languages to enhance mutual understanding." },
+        f6: { title: "Non-formal Cultural Education", desc: "Organizing educational programs and workshops to enhance cultural awareness." },
+        f7: { title: "Organizing Cultural Events", desc: "Holding conferences, seminars, and intellectual forums at local and international levels." },
+        f8: { title: "Cultural Diplomacy", desc: "Enhancing the role of culture as a means of rapprochement between peoples and building positive international relations." },
+        f9: { title: "Empowering Youth in Cultural Work", desc: "Supporting youth initiatives and developing their skills in the fields of culture and dialogue." },
+        f10: { title: "Cultural Diversity and Identity Protection", desc: "Promoting respect for cultural diversity and preserving different cultural identities." },
+        f11: { title: "Digital Cultural Media", desc: "Using digital media to disseminate culture and enhance global dialogue." },
+        f12: { title: "Building International Partnerships", desc: "Collaboration with universities, research centers, and cultural organizations around the world." },
+        f13: { title: "Peace and Coexistence", desc: "Promoting a culture of peace through cultural work." },
+        f14: { title: "Cultural Innovation", desc: "Encouraging the use of technology and creativity in developing cultural projects." },
+        target_title: "Target Groups",
+        t1: { title: "Researchers and Academics", desc: "In the fields of cultural and intellectual studies" },
+        t2: { title: "Intellectuals and Thinkers", desc: "From various intellectual and civilizational orientations" },
+        t3: { title: "Writers and Literary Figures", desc: "Interested in culture and cultural diversity issues" },
+        t4: { title: "Youth Interested in Culture", desc: "Especially those with cultural initiatives" },
+        t5: { title: "University Students", desc: "In humanities and social sciences" },
+        t6: { title: "Universities and Academic Institutions", desc: "Seeking cultural and scientific cooperation" },
+        t7: { title: "Research and Intellectual Centers", desc: "Interested in civilizational dialogue" },
+        t8: { title: "Cultural Institutions", desc: "Local and international" },
+        t9: { title: "International Organizations", desc: "Concerned with cultural dialogue and civilizational diversity" },
+        t10: { title: "Translators", desc: "Interested in transferring knowledge between languages and cultures" },
+        t11: { title: "Media Professionals and Content Creators", desc: "On digital platforms" },
+        t12: { title: "Cultural Policy Makers", desc: "Interested in cultural diplomacy" },
+        values_title: "Our Core Values",
+        v1: { title: "Constructive Cultural Dialogue", desc: "As a tool to bring perspectives closer among peoples" },
+        v2: { title: "Respect for Civilizational Diversity", desc: "Non-discrimination between cultures" },
+        v3: { title: "Cooperation and Partnership", desc: "Between peoples and institutions to achieve common goals" },
+        v4: { title: "Knowledge Dissemination", desc: "In a transparent and accessible manner for all" },
+        v5: { title: "Enhancing Human Understanding", desc: "As a basis for peace and peaceful coexistence" },
+        v6: { title: "Cultural Sustainability", desc: "Preserving heritage and cultural identity" },
+        v7: { title: "Innovation and Creativity", desc: "In presenting cultural and intellectual projects" },
+        v8: { title: "Credibility and Transparency", desc: "In institutional and administrative work" },
+        contact_title: "Contact Us",
+        contact_message: "<p>The Global Cultural Bridge initiative is pleased to receive your inquiries and suggestions, and we welcome all opinions and ideas that contribute to enhancing cultural and civilizational dialogue.</p>",
+        contact_email_title: "Email",
+        contact_website_title: "Our Website on Ahewar.org",
+        contact_instagram_title: "Instagram",
+        contact_footer: "<p>We are happy to communicate with you and share in building bridges of knowledge and culture between peoples.</p>",
+        founder_title: "Founder",
+        founder_name: "Fouad Ahmed Ayesh",
+        founder_title_txt: "Writer and researcher in cultural and international legal affairs, from the Hashemite Kingdom of Jordan",
+        founder_badges: [
+          '<i class="fas fa-globe"></i> Civilizational Dialogue',
+          '<i class="fas fa-landmark"></i> Cultural Diplomacy',
+          '<i class="fas fa-tv"></i> Media',
+          '<i class="fas fa-gavel"></i> Legal Thought',
+          '<i class="fas fa-language"></i> Language',
+          '<i class="fas fa-handshake"></i> Humanitarian Cooperation'
+        ],
+        founder_message: `
+          <h4>📖 Founder's Statement</h4>
+          <p>We believe that culture is not merely an inheritance, but a living force capable of building bridges between peoples and enhancing human understanding in a changing world.</p>
+          <p>From this standpoint, the "Global Cultural Bridge" initiative was launched to be an open space for intellectual dialogue, a platform for exchanging ideas and enhancing communication between different cultures, based on a firm conviction that dialogue is the path toward a more cooperative and stable future.</p>
+          <p>Through this initiative, we seek to contribute to strengthening Arab cultural presence on the international scene and building human bonds based on mutual respect and cultural diversity.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Fouad Ahmed Ayesh</p>
+        `,
+        thanks_message: `
+          <h4>🙏 Thanks and Appreciation</h4>
+          <p>We extend our sincere thanks and appreciation to all parties, institutions, and individuals who have contributed to supporting the "Global Cultural Bridge" initiative, and have contributed to the success of its activities and the enhancement of its cultural message.</p>
+          <p>This work would not have been achieved without the spirit of cooperation and shared belief in the importance of civilizational dialogue and cultural exchange between peoples.</p>
+          <p>We express our pride in the partnerships and collaborations that have contributed to building this initiative, and we look forward to more joint work that reinforces the values of understanding and cultural openness.</p>
+          <p>We also appreciate the support of all participants and followers who have been part of this cultural journey.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">With sincere thanks and appreciation.</p>
+        `,
+        footer_copyright: "© 2025 Global Cultural Bridge (GCB)",
+        footer_tagline: "Building human bridges based on knowledge, understanding, and mutual respect"
+      },
+      fr: {
+        logo_sub: "Pont Culturel Mondial",
+        nav_home: "Accueil", nav_about: "À propos", nav_vision: "Vision", nav_goals: "Objectifs", nav_fields: "Domaines",
+        nav_target: "Cibles", nav_values: "Valeurs", nav_contact: "Contactez-nous", nav_founder: "Fondateur",
+        hero_badge: "Initiative culturelle internationale indépendante",
+        hero_title1: "Pont Culturel Mondial<br><span style='font-size: 2rem;'>Global Cultural Bridge</span>",
+        hero_subtitle: "Une initiative culturelle internationale indépendante visant à renforcer le dialogue entre les civilisations et les cultures, et à encourager les échanges culturels et intellectuels entre les peuples.<br>Nous cherchons à construire des ponts humains basés sur la connaissance, la compréhension et le respect mutuel.",
+        about_title: "À propos", about_charter: "Charte interne de l'initiative GCB",
+        about_p1: "Global Cultural Bridge (GCB) est une initiative culturelle internationale indépendante qui vise à renforcer le dialogue entre les civilisations et les cultures, et à encourager les échanges culturels et intellectuels entre les peuples.",
+        about_p2: "L'initiative cherche à construire des ponts humains basés sur la connaissance, la compréhension et le respect mutuel, en soutenant et en produisant des projets culturels et intellectuels contribuant à renforcer la communication entre les différentes sociétés.",
+        about_p3: "Nous travaillons à publier des articles culturels, des études intellectuelles et des travaux de traduction, encourageant les chercheurs et intellectuels du monde entier à s'engager dans un dialogue civilisationnel constructif et à échanger des expériences culturelles.",
+        vision_title: "Vision et Mission",
+        vision_vision_title: "Vision",
+        vision_vision_text: "Devenir une plateforme culturelle internationale de premier plan, contribuant efficacement à renforcer le dialogue entre les civilisations et à construire des ponts durables pour la communication culturelle entre les peuples.",
+        vision_mission_title: "Mission",
+        vision_mission_text: "Soutenir le dialogue culturel mondial par la diffusion des connaissances et le renforcement des échanges intellectuels entre chercheurs et intellectuels, contribuant à construire un espace culturel basé sur le respect de la diversité civilisationnelle.",
+        goals_title: "Objectifs stratégiques",
+        goals_list: [
+          "Renforcer le dialogue culturel constructif entre les différentes civilisations et cultures",
+          "Diffuser la culture et la connaissance intellectuelle, rendre le contenu culturel accessible à diverses sociétés",
+          "Encourager les échanges culturels et intellectuels entre chercheurs et intellectuels du monde entier",
+          "Soutenir les études, recherches et articles contribuant à consolider le dialogue civilisationnel",
+          "Construire un réseau international de chercheurs, intellectuels et personnes intéressées par le dialogue culturel",
+          "Établir des partenariats avec des institutions culturelles, universités et organisations internationales",
+          "Contribuer à diffuser les valeurs de paix, de compréhension et de coexistence entre les peuples",
+          "Soutenir le mouvement de traduction et le transfert de connaissances entre différentes langues et cultures",
+          "Organiser des événements culturels et scientifiques pour renforcer la communication intellectuelle",
+          "Autonomiser les jeunes et les initiatives émergentes dans le travail culturel et le dialogue civilisationnel"
+        ],
+        fields_title: "Domaines de travail",
+        f1: { title: "Dialogue entre civilisations et cultures", desc: "Renforcer la compréhension mutuelle et encourager les discussions intellectuelles constructives entre différentes cultures." },
+        f2: { title: "Études culturelles et intellectuelles", desc: "Produire et soutenir la recherche et les études traitant des questions culturelles et civilisationnelles dans plusieurs langues." },
+        f3: { title: "Échange culturel international", desc: "Renforcer l'interaction culturelle entre les individus et les institutions grâce à des programmes et initiatives internationaux." },
+        f4: { title: "Édition culturelle et de connaissances", desc: "Publier des articles, des recherches et des documents intellectuels sur diverses plateformes." },
+        f5: { title: "Traduction et transfert de connaissances", desc: "Soutenir la traduction d'œuvres intellectuelles et culturelles entre les langues pour renforcer la compréhension mutuelle." },
+        f6: { title: "Éducation culturelle non formelle", desc: "Organiser des programmes éducatifs et des ateliers pour renforcer la sensibilisation culturelle." },
+        f7: { title: "Organisation d'événements culturels", desc: "Tenir des conférences, séminaires et forums intellectuels aux niveaux local et international." },
+        f8: { title: "Diplomatie culturelle", desc: "Renforcer le rôle de la culture comme moyen de rapprochement entre les peuples et de construction de relations internationales positives." },
+        f9: { title: "Autonomisation des jeunes dans le travail culturel", desc: "Soutenir les initiatives des jeunes et développer leurs compétences dans les domaines de la culture et du dialogue." },
+        f10: { title: "Diversité culturelle et protection de l'identité", desc: "Promouvoir le respect de la diversité culturelle et préserver les différentes identités culturelles." },
+        f11: { title: "Médias culturels numériques", desc: "Utiliser les médias numériques pour diffuser la culture et renforcer le dialogue mondial." },
+        f12: { title: "Construire des partenariats internationaux", desc: "Collaboration avec les universités, les centres de recherche et les organisations culturelles du monde entier." },
+        f13: { title: "Paix et coexistence", desc: "Promouvoir une culture de paix à travers le travail culturel." },
+        f14: { title: "Innovation culturelle", desc: "Encourager l'utilisation de la technologie et de la créativité dans le développement de projets culturels." },
+        target_title: "Groupes cibles",
+        t1: { title: "Chercheurs et universitaires", desc: "Dans les domaines des études culturelles et intellectuelles" },
+        t2: { title: "Intellectuels et penseurs", desc: "De diverses orientations intellectuelles et civilisationnelles" },
+        t3: { title: "Écrivains et littéraires", desc: "Intéressés par les questions de culture et de diversité culturelle" },
+        t4: { title: "Jeunes intéressés par la culture", desc: "En particulier ceux qui ont des initiatives culturelles" },
+        t5: { title: "Étudiants universitaires", desc: "En sciences humaines et sociales" },
+        t6: { title: "Universités et institutions académiques", desc: "Cherchant une coopération culturelle et scientifique" },
+        t7: { title: "Centres de recherche et intellectuels", desc: "Intéressés par le dialogue civilisationnel" },
+        t8: { title: "Institutions culturelles", desc: "Locales et internationales" },
+        t9: { title: "Organisations internationales", desc: "Préoccupées par le dialogue culturel et la diversité civilisationnelle" },
+        t10: { title: "Traducteurs", desc: "Intéressés par le transfert de connaissances entre langues et cultures" },
+        t11: { title: "Professionnels des médias et créateurs de contenu", desc: "Sur les plateformes numériques" },
+        t12: { title: "Décideurs de politiques culturelles", desc: "Intéressés par la diplomatie culturelle" },
+        values_title: "Nos valeurs fondamentales",
+        v1: { title: "Dialogue culturel constructif", desc: "Comme outil pour rapprocher les perspectives entre les peuples" },
+        v2: { title: "Respect de la diversité civilisationnelle", desc: "Non-discrimination entre les cultures" },
+        v3: { title: "Coopération et partenariat", desc: "Entre les peuples et les institutions pour atteindre des objectifs communs" },
+        v4: { title: "Diffusion des connaissances", desc: "De manière transparente et accessible à tous" },
+        v5: { title: "Renforcement de la compréhension humaine", desc: "Comme base pour la paix et la coexistence pacifique" },
+        v6: { title: "Durabilité culturelle", desc: "Préserver le patrimoine et l'identité culturelle" },
+        v7: { title: "Innovation et créativité", desc: "Dans la présentation de projets culturels et intellectuels" },
+        v8: { title: "Crédibilité et transparence", desc: "Dans le travail institutionnel et administratif" },
+        contact_title: "Contactez-nous",
+        contact_message: "<p>L'initiative Pont Culturel Mondial est heureuse de recevoir vos demandes et suggestions, et nous accueillons toutes les opinions et idées qui contribuent à renforcer le dialogue culturel et civilisateur.</p>",
+        contact_email_title: "E-mail",
+        contact_website_title: "Notre site sur Ahewar.org",
+        contact_instagram_title: "Instagram",
+        contact_footer: "<p>Nous sommes heureux de communiquer avec vous et de partager la construction de ponts de connaissance et de culture entre les peuples.</p>",
+        founder_title: "Fondateur",
+        founder_name: "Fouad Ahmed Ayesh",
+        founder_title_txt: "Écrivain et chercheur en affaires culturelles et juridiques internationales, du Royaume hachémite de Jordanie",
+        founder_badges: [
+          '<i class="fas fa-globe"></i> Dialogue civilisationnel',
+          '<i class="fas fa-landmark"></i> Diplomatie culturelle',
+          '<i class="fas fa-tv"></i> Médias',
+          '<i class="fas fa-gavel"></i> Pensée juridique',
+          '<i class="fas fa-language"></i> Langue',
+          '<i class="fas fa-handshake"></i> Coopération humanitaire'
+        ],
+        founder_message: `
+          <h4>📖 Déclaration du fondateur</h4>
+          <p>Nous croyons que la culture n'est pas simplement un héritage, mais une force vivante capable de construire des ponts entre les peuples et de renforcer la compréhension humaine dans un monde en mutation.</p>
+          <p>Dans cette optique, l'initiative « Pont Culturel Mondial » a été lancée pour être un espace ouvert au dialogue intellectuel, une plateforme d'échange d'idées et de renforcement de la communication entre les différentes cultures, fondée sur la conviction ferme que le dialogue est la voie vers un avenir plus coopératif et plus stable.</p>
+          <p>À travers cette initiative, nous cherchons à contribuer à renforcer la présence culturelle arabe sur la scène internationale et à construire des liens humains basés sur le respect mutuel et la diversité culturelle.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Fouad Ahmed Ayesh</p>
+        `,
+        thanks_message: `
+          <h4>🙏 Remerciements et appréciation</h4>
+          <p>Nous adressons nos sincères remerciements et notre appréciation à toutes les parties, institutions et individus qui ont contribué à soutenir l'initiative « Pont Culturel Mondial », et ont contribué au succès de ses activités et au renforcement de son message culturel.</p>
+          <p>Ce travail n'aurait pas été accompli sans l'esprit de coopération et la croyance partagée en l'importance du dialogue civilisationnel et de l'échange culturel entre les peuples.</p>
+          <p>Nous exprimons notre fierté pour les partenariats et les collaborations qui ont contribué à la construction de cette initiative, et nous nous réjouissons d'un travail commun qui renforce les valeurs de compréhension et d'ouverture culturelle.</p>
+          <p>Nous apprécions également le soutien de tous les participants et abonnés qui ont fait partie de ce parcours culturel.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Avec nos sincères remerciements et notre appréciation.</p>
+        `,
+        footer_copyright: "© 2025 Pont Culturel Mondial (GCB)",
+        footer_tagline: "Construire des ponts humains basés sur la connaissance, la compréhension et le respect mutuel"
+      },
+      ru: {
+        logo_sub: "Глобальный культурный мост",
+        nav_home: "Главная", nav_about: "О нас", nav_vision: "Видение", nav_goals: "Цели", nav_fields: "Сферы",
+        nav_target: "Целевые группы", nav_values: "Ценности", nav_contact: "Свяжитесь с нами", nav_founder: "Основатель",
+        hero_badge: "Независимая международная культурная инициатива",
+        hero_title1: "Глобальный культурный мост<br><span style='font-size: 2rem;'>Global Cultural Bridge</span>",
+        hero_subtitle: "Независимая международная культурная инициатива, направленная на укрепление диалога между цивилизациями и культурами и поощрение культурного и интеллектуального обмена между народами.<br>Мы стремимся строить человеческие мосты, основанные на знаниях, взаимопонимании и взаимном уважении.",
+        about_title: "О нас", about_charter: "Внутренняя хартия инициативы GCB",
+        about_p1: "Global Cultural Bridge (GCB) – это независимая международная культурная инициатива, направленная на укрепление диалога между цивилизациями и культурами и поощрение культурного и интеллектуального обмена между народами.",
+        about_p2: "Инициатива стремится строить человеческие мосты, основанные на знаниях, взаимопонимании и взаимном уважении, поддерживая и создавая культурные и интеллектуальные проекты, способствующие укреплению коммуникации между различными обществами.",
+        about_p3: "Мы работаем над публикацией культурных статей, интеллектуальных исследований и переводов, поощряя исследователей и интеллектуалов со всего мира участвовать в конструктивном цивилизационном диалоге и обмениваться культурным опытом.",
+        vision_title: "Видение и миссия",
+        vision_vision_title: "Видение",
+        vision_vision_text: "Стать ведущей международной культурной платформой, эффективно способствующей укреплению диалога между цивилизациями и построению устойчивых мостов для культурной коммуникации между народами.",
+        vision_mission_title: "Миссия",
+        vision_mission_text: "Поддержка глобального культурного диалога через распространение знаний и усиление интеллектуального обмена между исследователями и интеллектуалами, способствуя созданию культурного пространства, основанного на уважении цивилизационного разнообразия.",
+        goals_title: "Стратегические цели",
+        goals_list: [
+          "Укрепление конструктивного культурного диалога между различными цивилизациями и культурами",
+          "Распространение культуры и интеллектуальных знаний, обеспечение доступа к культурному контенту для различных обществ",
+          "Поощрение культурного и интеллектуального обмена между исследователями и интеллектуалами по всему миру",
+          "Поддержка исследований, научных работ и статей, способствующих укреплению цивилизационного диалога",
+          "Создание международной сети исследователей, интеллектуалов и заинтересованных в культурном диалоге",
+          "Установление партнерств с культурными учреждениями, университетами и международными организациями",
+          "Содействие распространению ценностей мира, взаимопонимания и совместного существования между народами",
+          "Поддержка переводческого движения и передачи знаний между разными языками и культурами",
+          "Организация культурных и научных мероприятий для усиления интеллектуальной коммуникации",
+          "Расширение прав и возможностей молодежи и новых инициатив в культурной работе и цивилизационном диалоге"
+        ],
+        fields_title: "Сферы деятельности",
+        f1: { title: "Диалог между цивилизациями и культурами", desc: "Укрепление взаимопонимания и поощрение конструктивных интеллектуальных дискуссий между разными культурами." },
+        f2: { title: "Культурные и интеллектуальные исследования", desc: "Создание и поддержка исследований и научных работ, освещающих культурные и цивилизационные вопросы на нескольких языках." },
+        f3: { title: "Международный культурный обмен", desc: "Укрепление культурного взаимодействия между людьми и учреждениями через международные программы и инициативы." },
+        f4: { title: "Культурное и познавательное издательство", desc: "Публикация статей, исследований и интеллектуальных материалов на различных платформах." },
+        f5: { title: "Перевод и передача знаний", desc: "Поддержка перевода интеллектуальных и культурных произведений между языками для укрепления взаимопонимания." },
+        f6: { title: "Неформальное культурное образование", desc: "Организация образовательных программ и семинаров для повышения культурной осведомленности." },
+        f7: { title: "Организация культурных мероприятий", desc: "Проведение конференций, семинаров и интеллектуальных форумов на местном и международном уровнях." },
+        f8: { title: "Культурная дипломатия", desc: "Укрепление роли культуры как средства сближения народов и построения позитивных международных отношений." },
+        f9: { title: "Расширение прав и возможностей молодежи в культурной работе", desc: "Поддержка молодежных инициатив и развитие их навыков в области культуры и диалога." },
+        f10: { title: "Культурное разнообразие и защита идентичности", desc: "Содействие уважению культурного разнообразия и сохранению различных культурных идентичностей." },
+        f11: { title: "Цифровые культурные медиа", desc: "Использование цифровых медиа для распространения культуры и усиления глобального диалога." },
+        f12: { title: "Построение международных партнерств", desc: "Сотрудничество с университетами, исследовательскими центрами и культурными организациями по всему миру." },
+        f13: { title: "Мир и совместное существование", desc: "Продвижение культуры мира через культурную работу." },
+        f14: { title: "Культурные инновации", desc: "Поощрение использования технологий и творчества в развитии культурных проектов." },
+        target_title: "Целевые группы",
+        t1: { title: "Исследователи и академики", desc: "В области культурных и интеллектуальных исследований" },
+        t2: { title: "Интеллектуалы и мыслители", desc: "Различных интеллектуальных и цивилизационных направлений" },
+        t3: { title: "Писатели и литераторы", desc: "Интересующиеся вопросами культуры и культурного разнообразия" },
+        t4: { title: "Молодежь, интересующаяся культурой", desc: "Особенно обладатели культурных инициатив" },
+        t5: { title: "Студенты университетов", desc: "Гуманитарных и социальных наук" },
+        t6: { title: "Университеты и академические учреждения", desc: "Стремящиеся к культурному и научному сотрудничеству" },
+        t7: { title: "Исследовательские и интеллектуальные центры", desc: "Заинтересованные в цивилизационном диалоге" },
+        t8: { title: "Культурные учреждения", desc: "Местные и международные" },
+        t9: { title: "Международные организации", desc: "Занимающиеся культурным диалогом и цивилизационным разнообразием" },
+        t10: { title: "Переводчики", desc: "Заинтересованные в передаче знаний между языками и культурами" },
+        t11: { title: "Медиа-специалисты и создатели контента", desc: "На цифровых платформах" },
+        t12: { title: "Разработчики культурной политики", desc: "Интересующиеся культурной дипломатией" },
+        values_title: "Наши основные ценности",
+        v1: { title: "Конструктивный культурный диалог", desc: "Как инструмент сближения взглядов между народами" },
+        v2: { title: "Уважение цивилизационного разнообразия", desc: "Недискриминация между культурами" },
+        v3: { title: "Сотрудничество и партнерство", desc: "Между народами и учреждениями для достижения общих целей" },
+        v4: { title: "Распространение знаний", desc: "Прозрачным и доступным для всех способом" },
+        v5: { title: "Укрепление человеческого взаимопонимания", desc: "Как основа для мира и мирного сосуществования" },
+        v6: { title: "Культурная устойчивость", desc: "Сохранение наследия и культурной идентичности" },
+        v7: { title: "Инновации и творчество", desc: "В представлении культурных и интеллектуальных проектов" },
+        v8: { title: "Достоверность и прозрачность", desc: "В институциональной и административной работе" },
+        contact_title: "Свяжитесь с нами",
+        contact_message: "<p>Инициатива «Глобальный культурный мост» рада получать ваши запросы и предложения, и мы приветствуем все мнения и идеи, которые способствуют укреплению культурного и цивилизационного диалога.</p>",
+        contact_email_title: "Электронная почта",
+        contact_website_title: "Наш сайт на Ahewar.org",
+        contact_instagram_title: "Instagram",
+        contact_footer: "<p>Мы рады общению с вами и участию в строительстве мостов знаний и культуры между народами.</p>",
+        founder_title: "Основатель",
+        founder_name: "Фуад Ахмед Айеш",
+        founder_title_txt: "Писатель и исследователь в области культуры и международного права из Иорданского Хашимитского Королевства",
+        founder_badges: [
+          '<i class="fas fa-globe"></i> Цивилизационный диалог',
+          '<i class="fas fa-landmark"></i> Культурная дипломатия',
+          '<i class="fas fa-tv"></i> Медиа',
+          '<i class="fas fa-gavel"></i> Правовая мысль',
+          '<i class="fas fa-language"></i> Язык',
+          '<i class="fas fa-handshake"></i> Гуманитарное сотрудничество'
+        ],
+        founder_message: `
+          <h4>📖 Заявление основателя</h4>
+          <p>Мы верим, что культура - это не просто наследие, а живая сила, способная строить мосты между народами и укреплять человеческое взаимопонимание в меняющемся мире.</p>
+          <p>Исходя из этого, была запущена инициатива «Глобальный культурный мост», чтобы стать открытым пространством для интеллектуального диалога, платформой для обмена идеями и укрепления коммуникации между различными культурами, основанной на твердом убеждении, что диалог - это путь к более сотрудничающему и стабильному будущему.</p>
+          <p>Благодаря этой инициативе мы стремимся укрепить культурное присутствие арабов на международной арене и построить человеческие связи, основанные на взаимном уважении и культурном разнообразии.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Фуад Ахмед Айеш</p>
+        `,
+        thanks_message: `
+          <h4>🙏 Благодарность и признательность</h4>
+          <p>Мы выражаем искреннюю благодарность и признательность всем сторонам, учреждениям и лицам, которые внесли вклад в поддержку инициативы «Глобальный культурный мост» и способствовали успеху ее деятельности и укреплению ее культурного послания.</p>
+          <p>Эта работа не была бы выполнена без духа сотрудничества и общей веры в важность цивилизационного диалога и культурного обмена между народами.</p>
+          <p>Мы выражаем нашу гордость за партнерства и сотрудничество, которые способствовали построению этой инициативы, и с нетерпением ждем дальнейшей совместной работы, которая укрепляет ценности понимания и культурной открытости.</p>
+          <p>Мы также ценим поддержку всех участников и последователей, которые были частью этого культурного пути.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">С искренней благодарностью и признательностью.</p>
+        `,
+        footer_copyright: "© 2025 Глобальный культурный мост (GCB)",
+        footer_tagline: "Строим человеческие мосты на основе знаний, взаимопонимания и взаимного уважения"
+      },
+      es: {
+        logo_sub: "Puente Cultural Global",
+        nav_home: "Inicio", nav_about: "Nosotros", nav_vision: "Visión", nav_goals: "Metas", nav_fields: "Áreas",
+        nav_target: "Grupos", nav_values: "Valores", nav_contact: "Contáctenos", nav_founder: "Fundador",
+        hero_badge: "Iniciativa cultural internacional independiente",
+        hero_title1: "Puente Cultural Global<br><span style='font-size: 2rem;'>Global Cultural Bridge</span>",
+        hero_subtitle: "Una iniciativa cultural internacional independiente destinada a fortalecer el diálogo entre civilizaciones y culturas, y fomentar el intercambio cultural e intelectual entre los pueblos.<br>Buscamos construir puentes humanos basados en el conocimiento, la comprensión y el respeto mutuo.",
+        about_title: "Nosotros", about_charter: "Carta interna de la iniciativa GCB",
+        about_p1: "Global Cultural Bridge (GCB) es una iniciativa cultural internacional independiente que tiene como objetivo fortalecer el diálogo entre civilizaciones y culturas, y fomentar el intercambio cultural e intelectual entre los pueblos.",
+        about_p2: "La iniciativa busca construir puentes humanos basados en el conocimiento, la comprensión y el respeto mutuo, apoyando y produciendo proyectos culturales e intelectuales que contribuyan a fortalecer la comunicación entre diferentes sociedades.",
+        about_p3: "Trabajamos para publicar artículos culturales, estudios intelectuales y trabajos de traducción, alentando a investigadores e intelectuales de todo el mundo a participar en un diálogo civilizatorio constructivo e intercambiar experiencias culturales.",
+        vision_title: "Visión y Misión",
+        vision_vision_title: "Visión",
+        vision_vision_text: "Convertirse en una plataforma cultural internacional líder, contribuyendo efectivamente a fortalecer el diálogo entre civilizaciones y construyendo puentes sostenibles para la comunicación cultural entre los pueblos.",
+        vision_mission_title: "Misión",
+        vision_mission_text: "Apoyar el diálogo cultural global a través de la difusión del conocimiento y el fortalecimiento del intercambio intelectual entre investigadores e intelectuales, contribuyendo a construir un espacio cultural basado en el respeto por la diversidad civilizatoria.",
+        goals_title: "Metas estratégicas",
+        goals_list: [
+          "Fortalecer el diálogo cultural constructivo entre diferentes civilizaciones y culturas",
+          "Difundir la cultura y el conocimiento intelectual, haciendo accesible el contenido cultural a diversas sociedades",
+          "Fomentar el intercambio cultural e intelectual entre investigadores e intelectuales de todo el mundo",
+          "Apoyar estudios, investigaciones y artículos que contribuyan a consolidar el diálogo civilizatorio",
+          "Construir una red internacional de investigadores, intelectuales e interesados en el diálogo cultural",
+          "Establecer alianzas con instituciones culturales, universidades y organizaciones internacionales",
+          "Contribuir a difundir los valores de paz, comprensión y convivencia entre los pueblos",
+          "Apoyar el movimiento de traducción y la transferencia de conocimientos entre diferentes lenguas y culturas",
+          "Organizar eventos culturales y científicos para fortalecer la comunicación intelectual",
+          "Empoderar a los jóvenes y las iniciativas emergentes en el trabajo cultural y el diálogo civilizatorio"
+        ],
+        fields_title: "Áreas de trabajo",
+        f1: { title: "Diálogo entre civilizaciones y culturas", desc: "Fortalecer la comprensión mutua y fomentar discusiones intelectuales constructivas entre diferentes culturas." },
+        f2: { title: "Estudios culturales e intelectuales", desc: "Producir y apoyar investigaciones y estudios que aborden temas culturales y civilizatorios en múltiples idiomas." },
+        f3: { title: "Intercambio cultural internacional", desc: "Fortalecer la interacción cultural entre individuos e instituciones a través de programas e iniciativas internacionales." },
+        f4: { title: "Publicación cultural y de conocimiento", desc: "Publicar artículos, investigaciones y materiales intelectuales en diversas plataformas." },
+        f5: { title: "Traducción y transferencia de conocimiento", desc: "Apoyar la traducción de obras intelectuales y culturales entre idiomas para fortalecer la comprensión mutua." },
+        f6: { title: "Educación cultural no formal", desc: "Organizar programas educativos y talleres para fortalecer la conciencia cultural." },
+        f7: { title: "Organización de eventos culturales", desc: "Realizar conferencias, seminarios y foros intelectuales a nivel local e internacional." },
+        f8: { title: "Diplomacia cultural", desc: "Fortalecer el papel de la cultura como medio de acercamiento entre los pueblos y construcción de relaciones internacionales positivas." },
+        f9: { title: "Empoderamiento juvenil en el trabajo cultural", desc: "Apoyar iniciativas juveniles y desarrollar sus habilidades en los campos de la cultura y el diálogo." },
+        f10: { title: "Diversidad cultural y protección de la identidad", desc: "Promover el respeto por la diversidad cultural y preservar las diferentes identidades culturales." },
+        f11: { title: "Medios culturales digitales", desc: "Utilizar los medios digitales para difundir la cultura y fortalecer el diálogo global." },
+        f12: { title: "Construcción de alianzas internacionales", desc: "Colaboración con universidades, centros de investigación y organizaciones culturales de todo el mundo." },
+        f13: { title: "Paz y convivencia", desc: "Promover una cultura de paz a través del trabajo cultural." },
+        f14: { title: "Innovación cultural", desc: "Fomentar el uso de la tecnología y la creatividad en el desarrollo de proyectos culturales." },
+        target_title: "Grupos objetivo",
+        t1: { title: "Investigadores y académicos", desc: "En los campos de estudios culturales e intelectuales" },
+        t2: { title: "Intelectuales y pensadores", desc: "De diversas orientaciones intelectuales y civilizatorias" },
+        t3: { title: "Escritores y literatos", desc: "Interesados en temas de cultura y diversidad cultural" },
+        t4: { title: "Jóvenes interesados en la cultura", desc: "Especialmente aquellos con iniciativas culturales" },
+        t5: { title: "Estudiantes universitarios", desc: "En humanidades y ciencias sociales" },
+        t6: { title: "Universidades e instituciones académicas", desc: "Buscando cooperación cultural y científica" },
+        t7: { title: "Centros de investigación e intelectuales", desc: "Interesados en el diálogo civilizatorio" },
+        t8: { title: "Instituciones culturales", desc: "Locales e internacionales" },
+        t9: { title: "Organizaciones internacionales", desc: "Preocupadas por el diálogo cultural y la diversidad civilizatoria" },
+        t10: { title: "Traductores", desc: "Interesados en transferir conocimiento entre idiomas y culturas" },
+        t11: { title: "Profesionales de medios y creadores de contenido", desc: "En plataformas digitales" },
+        t12: { title: "Formuladores de políticas culturales", desc: "Interesados en la diplomacia cultural" },
+        values_title: "Nuestros valores fundamentales",
+        v1: { title: "Diálogo cultural constructivo", desc: "Como herramienta para acercar perspectivas entre los pueblos" },
+        v2: { title: "Respeto por la diversidad civilizatoria", desc: "No discriminación entre culturas" },
+        v3: { title: "Cooperación y asociación", desc: "Entre pueblos e instituciones para lograr objetivos comunes" },
+        v4: { title: "Difusión del conocimiento", desc: "De manera transparente y accesible para todos" },
+        v5: { title: "Fortalecimiento de la comprensión humana", desc: "Como base para la paz y la convivencia pacífica" },
+        v6: { title: "Sostenibilidad cultural", desc: "Preservar el patrimonio y la identidad cultural" },
+        v7: { title: "Innovación y creatividad", desc: "En la presentación de proyectos culturales e intelectuales" },
+        v8: { title: "Credibilidad y transparencia", desc: "En el trabajo institucional y administrativo" },
+        contact_title: "Contáctenos",
+        contact_message: "<p>La iniciativa Puente Cultural Global se complace en recibir sus consultas y sugerencias, y damos la bienvenida a todas las opiniones e ideas que contribuyan a fortalecer el diálogo cultural y civilizatorio.</p>",
+        contact_email_title: "Correo electrónico",
+        contact_website_title: "Nuestro sitio en Ahewar.org",
+        contact_instagram_title: "Instagram",
+        contact_footer: "<p>Nos complace comunicarnos con usted y compartir la construcción de puentes de conocimiento y cultura entre los pueblos.</p>",
+        founder_title: "Fundador",
+        founder_name: "Fouad Ahmed Ayesh",
+        founder_title_txt: "Escritor e investigador en asuntos culturales y legales internacionales, del Reino Hachemita de Jordania",
+        founder_badges: [
+          '<i class="fas fa-globe"></i> Diálogo Civilizatorio',
+          '<i class="fas fa-landmark"></i> Diplomacia Cultural',
+          '<i class="fas fa-tv"></i> Medios',
+          '<i class="fas fa-gavel"></i> Pensamiento Legal',
+          '<i class="fas fa-language"></i> Idioma',
+          '<i class="fas fa-handshake"></i> Cooperación Humanitaria'
+        ],
+        founder_message: `
+          <h4>📖 Declaración del Fundador</h4>
+          <p>Creemos que la cultura no es meramente una herencia, sino una fuerza viva capaz de construir puentes entre los pueblos y fortalecer la comprensión humana en un mundo cambiante.</p>
+          <p>Desde esta perspectiva, se lanzó la iniciativa «Puente Cultural Global» para ser un espacio abierto al diálogo intelectual, una plataforma para el intercambio de ideas y el fortalecimiento de la comunicación entre diferentes culturas, basada en la firme convicción de que el diálogo es el camino hacia un futuro más cooperativo y estable.</p>
+          <p>A través de esta iniciativa, buscamos contribuir a fortalecer la presencia cultural árabe en la escena internacional y construir vínculos humanos basados en el respeto mutuo y la diversidad cultural.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Fouad Ahmed Ayesh</p>
+        `,
+        thanks_message: `
+          <h4>🙏 Agradecimiento y Aprecio</h4>
+          <p>Expresamos nuestro sincero agradecimiento y aprecio a todas las partes, instituciones e individuos que han contribuido a apoyar la iniciativa «Puente Cultural Global», y han contribuido al éxito de sus actividades y al fortalecimiento de su mensaje cultural.</p>
+          <p>Este trabajo no se habría logrado sin el espíritu de cooperación y la creencia compartida en la importancia del diálogo civilizatorio y el intercambio cultural entre los pueblos.</p>
+          <p>Expresamos nuestro orgullo por las alianzas y colaboraciones que han contribuido a la construcción de esta iniciativa, y esperamos más trabajo conjunto que refuerce los valores de comprensión y apertura cultural.</p>
+          <p>También apreciamos el apoyo de todos los participantes y seguidores que han sido parte de este camino cultural.</p>
+          <p style="margin-top: 1rem; color: #d4af37;">Con sincero agradecimiento y aprecio.</p>
+        `,
+        footer_copyright: "© 2025 Puente Cultural Global (GCB)",
+        footer_tagline: "Construyendo puentes humanos basados en el conocimiento, la comprensión y el respeto mutuo"
+      }
+    };
+
+    let currentLang = "ar";
+
+    function renderGoals() {
+      const list = document.getElementById("goalsList");
+      if(!list) return;
+      list.innerHTML = translations[currentLang].goals_list.map(text => `<li>${text}</li>`).join('');
+    }
+
+    function renderCardsGeneric(containerId, data) {
+      const container = document.getElementById(containerId);
+      if(!container) return;
+      container.innerHTML = data.map(item => {
+        const itemData = translations[currentLang][item.key];
+        return `<div class="card"><div class="card-icon"><i class="${item.icon}"></i></div><h3>${itemData.title}</h3><p>${itemData.desc}</p></div>`;
+      }).join('');
+    }
+
+    function renderFounderBadges() {
+      const container = document.getElementById("founderBadges");
+      if(!container) return;
+      container.innerHTML = translations[currentLang].founder_badges.map(b => `<span class="card" style="display: inline-block; padding: 0.4rem 1rem; font-size: 0.8rem;">${b}</span>`).join('');
+    }
+
+    function updateAllTexts() {
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if(translations[currentLang][key] !== undefined && typeof translations[currentLang][key] === 'string')
+          el.innerHTML = translations[currentLang][key];
+      });
+      
+      const founderQuoteDiv = document.querySelector('.founder-quote');
+      const thanksDiv = document.querySelector('.thanks-section');
+      if(founderQuoteDiv) founderQuoteDiv.innerHTML = translations[currentLang].founder_message;
+      if(thanksDiv) thanksDiv.innerHTML = translations[currentLang].thanks_message;
+      
+      // Update contact message divs
+      const contactMessageDivs = document.querySelectorAll('.contact-message');
+      if(contactMessageDivs.length >= 2) {
+        contactMessageDivs[0].innerHTML = translations[currentLang].contact_message;
+        contactMessageDivs[1].innerHTML = translations[currentLang].contact_footer;
+      }
+      
+      // Update contact cards titles
+      const contactTitles = document.querySelectorAll('.contact-card h3');
+      if(contactTitles.length >= 3) {
+        contactTitles[0].innerHTML = translations[currentLang].contact_email_title;
+        contactTitles[1].innerHTML = translations[currentLang].contact_website_title;
+        contactTitles[2].innerHTML = translations[currentLang].contact_instagram_title;
+      }
+      
+      renderGoals();
+      renderCardsGeneric("fieldsGrid", fieldsData);
+      renderCardsGeneric("targetGrid", targetData);
+      renderCardsGeneric("valuesGrid", valuesData);
+      renderFounderBadges();
+      
+      const htmlEl = document.documentElement;
+      if(currentLang === "ar") {
+        htmlEl.setAttribute("dir", "rtl");
+        htmlEl.setAttribute("lang", "ar");
+      } else {
+        htmlEl.setAttribute("dir", "ltr");
+        htmlEl.setAttribute("lang", currentLang);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      updateAllTexts();
+      const imagePaths = {
+        logo: 'images/logo/gcb-logo.png',
+        founder: 'images/founder/founder-fouad.jpg',
+      };
+      const logoImg = document.getElementById('logoImg');
+      if (logoImg && imagePaths.logo) {
+        logoImg.style.backgroundImage = `url('${imagePaths.logo}')`;
+        logoImg.style.backgroundSize = 'cover';
+        logoImg.innerHTML = '';
+      }
+      const founderImgDiv = document.getElementById('founderImg');
+      if (founderImgDiv && imagePaths.founder) {
+        founderImgDiv.style.backgroundImage = `url('${imagePaths.founder}')`;
+        founderImgDiv.style.backgroundSize = 'cover';
+        founderImgDiv.innerHTML = '';
+      }
+    });
+
+    document.querySelectorAll('.flags-bar span').forEach(flag => {
+      flag.addEventListener('click', () => {
+        currentLang = flag.getAttribute('data-lang');
+        updateAllTexts();
+      });
+    });
+
+    const sections = document.querySelectorAll('.section');
+    const navItems = document.querySelectorAll('.nav-links a');
+    const navbar = document.getElementById('navbar');
+    const progressBar = document.getElementById('progressBar');
+
+    function checkVisibility() {
+      const scrollPos = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      progressBar.style.width = (scrollPos / (docHeight - windowHeight) * 100) + '%';
+      navbar.classList.toggle('scrolled', scrollPos > 50);
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < windowHeight - 100 && rect.bottom > 100) {
+          section.classList.add('visible');
+          const id = section.getAttribute('id');
+          navItems.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-section') === id) link.classList.add('active');
+          });
+        }
+      });
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToNextSection() {
+      let current = null;
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < 150 && rect.top > -100) current = section;
+      });
+      if (current) {
+        const next = current.nextElementSibling;
+        if (next?.classList.contains('section')) next.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    window.addEventListener('scroll', checkVisibility);
+    window.addEventListener('load', checkVisibility);
+    navItems.forEach(link => link.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToSection(link.getAttribute('data-section'));
+    }));
+
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 10 + 's';
+        p.style.animationDuration = (Math.random() * 12 + 6) + 's';
+        container.appendChild(p);
+      }
+    })();
+  </script>
+</body>
+</html>
